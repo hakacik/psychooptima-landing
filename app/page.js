@@ -29,7 +29,7 @@ import {
 } from "lucide-react";
 
 const DOWNLOAD_URL =
-  "https://github.com/hakacik/psychooptima-studio/releases/download/v3.1.1/PsychoOptima.Studio.Setup.3.1.0.exe";
+  "https://github.com/hakacik/psychooptima-releases/releases/download/v3.1.1/PsychoOptima.Studio.Setup.3.1.1.exe";
 const GITHUB_URL = "https://github.com/hakacik/psychooptima-studio";
 
 /* eslint-disable react-hooks/purity, react-hooks/set-state-in-effect */
@@ -206,36 +206,36 @@ function TiltCard({ icon: Icon, title, tag, desc, delay = 0 }) {
 const features = [
   {
     icon: PackageCheck,
-    tag: "Portable R · stuart · lavaan",
-    title: "Sıfır Kurulumlu Gömülü R Motoru",
-    desc: "İzole 64-bit Portable R + stuart + lavaan çekirdeği; harici R kurulumu gerektirmeden tek tıkla kurulum ve kapanışta tam süreç temizliği.",
+    tag: "r-portable · NSIS · stuart · lavaan",
+    title: "Sıfır Kurulumlu Gömülü 64-bit R Motoru",
+    desc: "İzole 64-bit R (r-portable) + stuart + lavaan çekirdeği ve tek tıkla NSIS kurulum sihirbazı; harici R kurulumu gerektirmeden çalışır ve kapanışta tam süreç temizliği sağlar.",
   },
   {
     icon: Gauge,
-    tag: "WLSMV & MLR · 8 Çekirdek",
-    title: "Çoklu Çekirdek WLSMV & MLR Hızlandırma",
-    desc: "Donanıma göre dinamik paralel çekirdek ölçekleme (varsayılan 8 çekirdek), canlı süre sayacı ve gerçekçi tamamlanma tahmini.",
+    tag: "WLSMV / MLR · 8 Çekirdek",
+    title: "Çoklu Çekirdek WLSMV / MLR Hızlandırma",
+    desc: "Donanıma göre dinamik paralel çekirdek ölçekleme (varsayılan 8 çekirdek), çoklu çekirdek WLSMV ve MLR tahmincileri, canlı süre sayacı ve gerçekçi tamamlanma tahmini.",
   },
   {
     icon: Lock,
     tag: "stuart::heuristics() · ACO",
     title: "Resmi stuart::heuristics() Çapa Kilidi",
-    desc: "Kuramsal olarak zorunlu çapa maddeleri %100 koruyan çok amaçlı Karınca Kolonisi Optimizasyonu (ACO).",
+    desc: "Resmi stuart::heuristics() çapa kilidi ile kuramsal olarak zorunlu çapa maddeleri %100 koruyan çok amaçlı Karınca Kolonisi Optimizasyonu (ACO).",
   },
   {
     icon: SplitSquareHorizontal,
     tag: "Split-Half · APA 7 · Open Science",
     title: "Çapraz Geçerleme & APA 7 Raporlama",
-    desc: "%50/%50 Split-Half doğrulama, ölçme değişmezliği analizi, APA 7 uyumlu tablolar ve tekrarlanabilir .R betiği üretimi.",
+    desc: "%50/%50 Split-Half doğrulama, tam skaler ölçme değişmezliği analizi, APA 7 uyumlu tablolar ve tekrarlanabilir .R betiği üretimi.",
   },
 ];
 
 const benchmarkMetrics = [
   {
     tag: "Veri Seti & Protokol",
-    value: "BFI (N = 2800)",
+    value: "BFI (N = 2800 · Split-Half)",
     detail:
-      "%50/%50 Split-Half, WLSMV + 8 Çekirdek, 25 maddeden 15 maddeye kısaltma (5 kilitli çapa madde: %100 korundu).",
+      "%50/%50 Split-Half, çoklu çekirdek WLSMV (varsayılan 8 çekirdek), 25 maddeden 15 maddeye kısaltma; 5/5 çapa madde %100 korundu.",
   },
   {
     tag: "Doğrulama (Validation) Uyumu",
@@ -245,12 +245,12 @@ const benchmarkMetrics = [
   {
     tag: "Uzun Form Korelasyonu",
     value: "r = 0.883 – 0.930",
-    detail: "Orijinal formla yüksek kapsam örtüşmesi ve tüm boyutlarda ω > α iç tutarlılık güvencesi.",
+    detail: "Orijinal formla yüksek kapsam örtüşmesi, tüm boyutlarda ω > α iç tutarlılık ve 5/5 çapa maddede %100 koruma.",
   },
   {
     tag: "Cinsiyet Ölçme Değişmezliği",
     value: "Tam Skaler Değişmezlik",
-    detail: "Gruplar arası ölçme eşdeğerliği doğrulandı (ΔCFI = 0.001).",
+    detail: "Tam skaler cinsiyet değişmezliği doğrulandı (ΔCFI = 0.001).",
   },
 ];
 
@@ -258,12 +258,12 @@ const steps = [
   {
     icon: Upload,
     title: "Veri Yükleme & Çapa Kilidi",
-    desc: "CSV dosyanızı yükleyin. Veri doğrulanır, faktör yapısı eşleştirilir ve gerekirse stuart::heuristics() ile zorunlu çapa maddeler kilitlenir.",
+    desc: "CSV dosyanızı yükleyin. Veri doğrulanır, faktör yapısı eşleştirilir ve resmi stuart::heuristics() çapa kilidi ile zorunlu maddeler kilitlenir.",
   },
   {
     icon: Cpu,
     title: "Çoklu Çekirdek ACO Optimizasyonu",
-    desc: "Gömülü 64-bit Portable R motoru, WLSMV veya MLR tahmincisiyle madde alt kümelerini paralel çekirdeklerde (varsayılan 8 çekirdek) tarar ve çapraz geçerlemeyle doğrular.",
+    desc: "Gömülü 64-bit R (r-portable) motoru, WLSMV / MLR tahmincileriyle madde alt kümelerini paralel çekirdeklerde (varsayılan 8 çekirdek) tarar ve Split-Half çapraz geçerlemeyle doğrular.",
   },
   {
     icon: ScrollText,
@@ -408,7 +408,7 @@ export default function Page() {
             transition={{ delay: 0.55, duration: 0.8 }}
             className="mt-4 font-mono text-xs text-slate-400"
           >
-            Windows 64-bit Kurulum (.exe) • Gömülü Portable R Dahil • Harici R Kurulumu Gerektirmez
+            v3.1.1 • Windows 64-bit Kurulum (.exe) • Gömülü Portable R Dahil (Harici R Gerektirmez)
           </motion.p>
         </div>
       </section>
@@ -453,7 +453,7 @@ export default function Page() {
               </h2>
             </div>
             <p className="font-mono text-xs text-indigo-300">
-              25 → 15 Madde • 5 Kilitli Çapa (%100 Korundu) • WLSMV + 8 Çekirdek
+              Split-Half • 25 → 15 Madde • 5/5 Çapa Madde (%100 Korundu) • WLSMV + 8 Çekirdek
             </p>
           </div>
 
@@ -481,8 +481,8 @@ export default function Page() {
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-400/20 bg-emerald-400/5 px-5 py-3.5 font-mono text-xs text-slate-300">
-            <span>Doğrulama İndeksleri: CFI = 0.965 · TLI = 0.953 · RMSEA = 0.066 · SRMR = 0.057</span>
-            <span className="text-emerald-300">Uzun Form: r = 0.883 – 0.930 (ω &gt; α) · ΔCFI = 0.001</span>
+            <span>BFI (N = 2800, Split-Half): CFI = 0.965 · TLI = 0.953 · RMSEA = 0.066 · SRMR = 0.057</span>
+            <span className="text-emerald-300">Tam Skaler Cinsiyet Değişmezliği (ΔCFI = 0.001) · 5/5 Çapa %100 Korundu</span>
           </div>
         </motion.div>
       </section>

@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 
 const DOWNLOAD_URL =
-  "https://github.com/hakacik/psychooptima-studio/releases/download/v3.1.1/PsychoOptima.Studio.Setup.3.1.0.exe";
+  "https://github.com/hakacik/psychooptima-releases/releases/download/v3.1.1/PsychoOptima.Studio.Setup.3.1.1.exe";
 const GITHUB_URL = "https://github.com/hakacik/psychooptima-studio";
 
 export default function DownloadAppPage() {
@@ -120,27 +120,33 @@ export default function DownloadAppPage() {
                 </div>
                 <div>
                   <span className="rounded-md bg-indigo-500/20 px-2.5 py-0.5 font-mono text-xs text-indigo-300">
-                    Windows 10 / 11 (64-bit) • v3.1.1
+                    Windows 10 / 11 (64-bit) • NSIS Kurulum • v3.1.1
                   </span>
                   <h2 className="mt-1 text-xl font-bold text-white">
                     PsychoOptima Studio v3.1.1
                   </h2>
                   <p className="text-xs text-slate-300 mt-1">
-                    Windows 64-bit Kurulum (.exe) • Gömülü Portable R Dahil • Harici R Kurulumu Gerektirmez
+                    Sıfır kurulumlu gömülü 64-bit R (r-portable) + NSIS kurulum paketi
                   </p>
                 </div>
               </div>
 
-              <a
-                href={DOWNLOAD_URL}
-                rel="noopener noreferrer"
-                onClick={handleDownload}
-                className="group inline-flex w-full md:w-auto shrink-0 items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-emerald-500 px-7 py-4 font-semibold text-white shadow-lg shadow-emerald-500/20 transition hover:scale-105"
-              >
-                <Download className="h-5 w-5 transition group-hover:translate-y-0.5" />
-                İndir (.EXE) · v3.1.1
-              </a>
+              <div className="flex w-full md:w-auto shrink-0 flex-col items-center">
+                <a
+                  href={DOWNLOAD_URL}
+                  rel="noopener noreferrer"
+                  onClick={handleDownload}
+                  className="group inline-flex w-full md:w-auto shrink-0 items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-emerald-500 px-7 py-4 font-semibold text-white shadow-lg shadow-emerald-500/20 transition hover:scale-105"
+                >
+                  <Download className="h-5 w-5 transition group-hover:translate-y-0.5" />
+                  İndir (.EXE) · v3.1.1
+                </a>
+              </div>
             </div>
+
+            <p className="mt-4 text-center font-mono text-xs text-slate-300">
+              v3.1.1 • Windows 64-bit Kurulum (.exe) • Gömülü Portable R Dahil (Harici R Gerektirmez)
+            </p>
 
             {downloadStarted && (
               <div className="mt-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs text-emerald-200 flex items-center justify-center gap-2">
@@ -158,11 +164,11 @@ export default function DownloadAppPage() {
               </div>
               <div className="flex items-center gap-2">
                 <Cpu className="h-4 w-4 text-indigo-400 shrink-0" />
-                <span>Çoklu Çekirdek WLSMV &amp; MLR (8 Çekirdek)</span>
+                <span>Çoklu Çekirdek WLSMV / MLR (Varsayılan 8 Çekirdek)</span>
               </div>
               <div className="flex items-center gap-2">
                 <FileCode className="h-4 w-4 text-sky-400 shrink-0" />
-                <span>stuart::heuristics() Çapa Kilidi &amp; .R Betiği</span>
+                <span>Resmi stuart::heuristics() Çapa Kilidi &amp; .R Betiği</span>
               </div>
             </div>
           </motion.div>
@@ -173,11 +179,11 @@ export default function DownloadAppPage() {
           <div className="rounded-2xl border border-white/10 bg-white/5 p-7 backdrop-blur-xl space-y-4">
             <h3 className="text-lg font-semibold text-white flex items-center gap-2">
               <HardDrive className="h-5 w-5 text-indigo-400" />
-              1. Tek Tıkla Windows Kurulumu
+              1. Tek Tıkla NSIS Windows Kurulumu
             </h3>
             <ol className="space-y-3 text-sm text-slate-300 list-decimal list-inside">
               <li>
-                Yukarıdaki butondan resmi <strong>v3.1.1 Windows 64-bit Kurulum (.exe)</strong> paketini indirin ve çalıştırın.
+                Yukarıdaki butondan resmi <strong>v3.1.1 Windows 64-bit NSIS Kurulum (.exe)</strong> paketini indirin ve çalıştırın.
               </li>
               <li>
                 Windows SmartScreen uyarısı çıkarsa <em>&quot;Ek bilgi (More info)&quot;</em> seçeneğine tıklayıp <strong>&quot;Yine de çalıştır (Run anyway)&quot;</strong> butonuna basın.
@@ -191,16 +197,16 @@ export default function DownloadAppPage() {
           <div className="rounded-2xl border border-white/10 bg-white/5 p-7 backdrop-blur-xl space-y-4">
             <h3 className="text-lg font-semibold text-white flex items-center gap-2">
               <PackageCheck className="h-5 w-5 text-emerald-400" />
-              2. Sıfır Kurulumlu Gömülü Portable R Motoru
+              2. Sıfır Kurulumlu Gömülü 64-bit R (r-portable)
             </h3>
             <p className="text-sm text-slate-300 leading-relaxed">
-              PsychoOptima Studio v3.1.1, izole <strong>64-bit Portable R</strong>,{" "}
+              PsychoOptima Studio v3.1.1, izole <strong>64-bit R (<code className="text-emerald-300">r-portable</code>)</strong>,{" "}
               <code className="text-emerald-300">stuart</code> ve{" "}
-              <code className="text-emerald-300">lavaan</code> çekirdeğini paketin içinde hazır sunar. Bilgisayarınıza ayrıca R veya paket kurmanız gerekmez.
+              <code className="text-emerald-300">lavaan</code> çekirdeğini NSIS kurulum paketi içinde hazır sunar. Bilgisayarınıza ayrıca R veya paket kurmanız gerekmez.
             </p>
             <ul className="space-y-2 text-xs text-slate-400">
-              <li>• Donanıma göre dinamik paralel çekirdek ölçekleme (varsayılan 8 çekirdek)</li>
-              <li>• Resmi <code>stuart::heuristics()</code> ile zorunlu çapa maddelerde %100 koruma</li>
+              <li>• Çoklu çekirdek <code>WLSMV</code> / <code>MLR</code> hızlandırma (varsayılan 8 çekirdek)</li>
+              <li>• Resmi <code>stuart::heuristics()</code> çapa kilidi ile zorunlu maddelerde %100 koruma</li>
               <li>• Uygulama kapatıldığında arka plan R süreçlerinin otomatik ve tam temizliği</li>
             </ul>
           </div>
@@ -210,10 +216,10 @@ export default function DownloadAppPage() {
         <section className="rounded-2xl border border-white/10 bg-white/5 p-7 backdrop-blur-xl">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-white/10 pb-4 mb-5">
             <h3 className="text-base font-semibold text-white">
-              Doğrulanmış Ampirik Benchmark — BFI (N = 2800)
+              Doğrulanmış Ampirik Benchmark — BFI (N = 2800, Split-Half)
             </h3>
             <span className="font-mono text-xs text-emerald-300">
-              %50/%50 Split-Half • WLSMV + 8 Çekirdek • 25 → 15 Madde (5 Çapa: %100 Korundu)
+              %50/%50 Split-Half • WLSMV (8 Çekirdek) • 25 → 15 Madde • 5/5 Çapa Madde (%100 Korundu)
             </span>
           </div>
           <div className="grid gap-4 sm:grid-cols-3 font-mono text-xs">
@@ -223,8 +229,8 @@ export default function DownloadAppPage() {
               <p className="text-slate-400 mt-0.5">RMSEA = 0.066 · SRMR = 0.057</p>
             </div>
             <div className="rounded-xl border border-white/10 bg-slate-950/60 p-4">
-              <p className="text-indigo-300 mb-1">Uzun Form Korelasyonu</p>
-              <p className="text-emerald-300 text-sm font-semibold">r = 0.883 – 0.930</p>
+              <p className="text-indigo-300 mb-1">Çapa Kilidi &amp; Uzun Form</p>
+              <p className="text-emerald-300 text-sm font-semibold">5/5 Çapa (%100) · r = 0.883 – 0.930</p>
               <p className="text-slate-400 mt-0.5">Tüm boyutlarda ω &gt; α</p>
             </div>
             <div className="rounded-xl border border-white/10 bg-slate-950/60 p-4">
