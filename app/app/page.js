@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -55,10 +56,20 @@ export default function DownloadAppPage() {
             >
               <GitFork className="h-3.5 w-3.5" /> GitHub
             </a>
-            <span className="font-semibold tracking-tight text-white">
-              Psycho<span className="text-emerald-400">Optima</span>{" "}
-              <span className="font-mono text-xs text-indigo-300 ml-1">
-                Studio v3.1.1
+            <span className="inline-flex items-center gap-2 font-semibold tracking-tight text-white">
+              <Image
+                src="/logo.png"
+                alt="PsychoOptima Logo"
+                width={32}
+                height={32}
+                loading="eager"
+                className="h-8 w-8 shrink-0 object-contain drop-shadow-[0_0_8px_rgba(52,211,153,0.2)]"
+              />
+              <span>
+                Psycho<span className="text-emerald-400">Optima</span>{" "}
+                <span className="font-mono text-xs text-indigo-300 ml-1">
+                  Studio v3.1.1
+                </span>
               </span>
             </span>
           </div>

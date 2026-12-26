@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useMemo, useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float } from "@react-three/drei";
@@ -310,7 +311,15 @@ export default function Page() {
       {/* ── Nav ── */}
       <nav className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-slate-950/50 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
-          <span className="inline-flex items-center gap-2 font-semibold tracking-tight text-white">
+          <span className="inline-flex items-center gap-2.5 font-semibold tracking-tight text-white">
+            <Image
+              src="/logo.png"
+              alt="PsychoOptima Logo"
+              width={36}
+              height={36}
+              loading="eager"
+              className="h-9 w-9 shrink-0 object-contain drop-shadow-[0_0_8px_rgba(52,211,153,0.2)]"
+            />
             <span>
               Psycho<span className="text-emerald-400">Optima</span> Studio
             </span>
@@ -551,7 +560,16 @@ export default function Page() {
       {/* ── Footer ── */}
       <footer className="border-t border-white/10 bg-slate-950/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 py-10 text-sm text-slate-500 md:flex-row">
-          <p>© {year} PsychoOptima Studio v3.1.1. Tüm hakları saklıdır.</p>
+          <div className="flex items-center gap-2.5">
+            <Image
+              src="/logo.png"
+              alt="PsychoOptima Logo"
+              width={32}
+              height={32}
+              className="h-8 w-8 shrink-0 object-contain drop-shadow-[0_0_6px_rgba(52,211,153,0.18)]"
+            />
+            <p>© {year} PsychoOptima Studio v3.1.1. Tüm hakları saklıdır.</p>
+          </div>
           <div className="flex items-center gap-6">
             <a
               href={GITHUB_URL}
